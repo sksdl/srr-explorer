@@ -3,6 +3,9 @@
 Find QNX 8.0 message-server branches that never call MsgReply, see the C line that
 left the client REPLY-blocked, and replay the failing thread order on a Mac.
 
+Demo video (2:53): https://youtu.be/bAIpueXX3-E. The same fault on QNX 8.0 in QEMU
+starts at 1:35. Built for the QNX Global Hackathon 2026.
+
 ## Try it
 
 Requires Python 3.9 or newer, a POSIX C compiler and pthreads. No QNX license is
