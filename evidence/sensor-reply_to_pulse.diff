@@ -1,0 +1,11 @@
+--- sensor.c
++++ sensor-reply_to_pulse.c
+@@ -19,7 +19,7 @@
+       MsgReply(rcvid, 0, "sensor-ok", 10);
+     }
+   } else if (rcvid == 0) {
+-    (void)msg.pulse.value.sival_int; /* MUTATE_PULSE */
++    MsgReply(rcvid, 0, NULL, 0); /* inserted pulse reply */
+   }
+   SRR_RETURN();
+ }

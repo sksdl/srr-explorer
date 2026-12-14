@@ -1,0 +1,11 @@
+$ ./srr-explore explore build/sensor-delete_reply --json evidence/demo.json --html evidence/demo.html
+SRR Explorer / QNX 8.0 host test
+6 unique schedules; complete / {'missing_reply': 6}
+Shortest observed witness: 5 choices / missing_reply
+JSON: evidence/demo.json HTML: evidence/demo.html
+
+$ ./srr-explore replay build/sensor-delete_reply evidence/demo.json
+Replay missing_reply / trace SHA-256 MATCH
+
+$ python3 tools/verify.py
+Independent trace checks: 142 passed

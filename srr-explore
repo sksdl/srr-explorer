@@ -1,0 +1,133 @@
+#!/usr/bin/env python3
+"""Compile real C against the host shim, enumerate IPC choices, and replay evidence."""
+import argparse
+import hashlib
+import heapq
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import time
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT / "tools"))
+from report import write_report
+
+def build(source, output):
+    source, output = Path(source).resolve(), Path(output).resolve()
+    output.parent.mkdir(parents=True, exist_ok=True)
+    source_arg = str(source.relative_to(ROOT)) if source.is_relative_to(ROOT) else str(source)
+    cmd = [os.environ.get("CC", "cc"), "-std=c11", "-D_POSIX_C_SOURCE=200809L", "-pthread",
+           "-Wall", "-Wextra", "-Iinclude", source_arg, "src/runtime.c", "src/ipc.c", "src/trace.c", "-o", str(output)]
+    p = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
+    if p.returncode:
+        raise RuntimeError(p.stderr[-4000:])
+    return output
+
+def run(binary, args, prefix, steps):
+    with tempfile.TemporaryDirectory(prefix="srr-run-") as tmp:
+        trace = Path(tmp) / "trace.json"
+        env = dict(os.environ, SRR_PREFIX=",".join(map(str, prefix)), SRR_TRACE=str(trace), SRR_MAX_STEPS=str(steps))
+        start = time.perf_counter()
+        p = subprocess.run([str(Path(binary).resolve()), *args], env=env, capture_output=True, text=True, timeout=4)
+        if not trace.exists():
+            raise RuntimeError("C execution produced no trace: " + p.stderr[-500:])
+        value = json.loads(trace.read_text())
+        value["stdout"] = p.stdout
+        value["elapsed_ms"] = round((time.perf_counter() - start) * 1000, 3)
+        return value
+
+def digest(trace):
+    stable = {k: v for k, v in trace.items() if k not in ("elapsed_ms", "stdout")}
+    return hashlib.sha256(json.dumps(stable, sort_keys=True).encode()).hexdigest()
+
+def explore(binary, args=(), max_runs=2000, steps=60, initial=()):
+    start = time.perf_counter()
+    queue = [(len(initial), tuple(initial))]
+    queued = {tuple(initial)}
+    seen = set()
+    counts, exemplars = {}, {}
+    executions = 0
+    while queue and executions < max_runs:
+        _, prefix = heapq.heappop(queue)
+        value = run(binary, args, prefix, steps)
+        executions += 1
+        path = tuple(x["selected"] for x in value["choices"])
+        if path not in seen:
+            seen.add(path)
+            finding = value["finding"]
+            counts[finding] = counts.get(finding, 0) + 1
+            old = exemplars.get(finding)
+            if old is None or len(path) < len(old["choices"]):
+                exemplars[finding] = value
+        # Every alternative after this fixed prefix represents a disjoint subtree.
+        for i in range(len(prefix), len(value["choices"])):
+            for other in value["choices"][i]["ready"]:
+                if other == path[i]:
+                    continue
+                alternative = path[:i] + (other,)
+                if alternative not in queued:
+                    heapq.heappush(queue, (len(alternative), alternative))
+                    queued.add(alternative)
+    sources = {}
+    for trace in exemplars.values():
+        for event in trace["events"]:
+            path = ROOT / event["file"]
+            if path.is_file() and path.is_relative_to(ROOT):
+                sources[event["file"]] = path.read_text().splitlines()
+    order = ["missing_reply", "send_cycle", "pulse_reply", "assertion", "unsupported", "bound", "stalled", "unresolved", "ok"]
+    representative = next(exemplars[k] for k in order if k in exemplars)
+    return {"schema": 1, "binary": Path(binary).name, "args": list(args), "max_steps": steps,
+            "max_runs": max_runs, "initial_prefix": list(initial), "runs": executions,
+            "schedules": len(seen), "complete": not queue, "frontier": len(queue), "outcomes": counts,
+            "elapsed_ms": round((time.perf_counter() - start) * 1000, 3),
+            "trace": representative, "exemplars": exemplars, "sources": sources,
+            "shortest_observed_choices": len(representative["choices"])}
+
+def need_binary(binary):
+    # A missing test binary is the usual first-run mistake; say how to build it.
+    if Path(binary).is_file():
+        return
+    name = Path(binary).name
+    source = next((s for s in (f"examples/{name}.c", f"examples/generated/{name}.c", f"tests/{name}.c")
+                   if (ROOT / s).is_file()), "<your test>.c")
+    raise ValueError(f"{binary} does not exist. Build it first: ./srr-explore build {source} -o {binary}")
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    sub = parser.add_subparsers(dest="command", required=True)
+    b = sub.add_parser("build"); b.add_argument("source"); b.add_argument("-o", required=True)
+    e = sub.add_parser("explore"); e.add_argument("binary"); e.add_argument("--args", nargs="*", default=[])
+    e.add_argument("--max-runs", type=int, default=2000); e.add_argument("--max-steps", type=int, default=60)
+    e.add_argument("--prefix", default=""); e.add_argument("--json", default="report.json"); e.add_argument("--html", default="report.html")
+    r = sub.add_parser("replay"); r.add_argument("binary"); r.add_argument("schedule"); r.add_argument("--args", nargs="*", default=[])
+    a = parser.parse_args()
+    if a.command == "build":
+        print("Built", os.path.relpath(build(a.source, a.o), ROOT)); return
+    if a.command in ("replay", "explore"):
+        need_binary(a.binary)
+    if a.command == "replay":
+        if not Path(a.schedule).is_file():
+            raise ValueError(f"{a.schedule} does not exist. Save a schedule first: ./srr-explore explore {a.binary} --json {a.schedule}")
+        saved = json.loads(Path(a.schedule).read_text()); trace = saved.get("trace", saved)
+        args = a.args or saved.get("args", [])
+        actual = run(a.binary, args, [x["selected"] for x in trace["choices"]], saved.get("max_steps", 60))
+        same = digest(actual) == digest(trace)
+        print("Replay", actual["finding"], "/ trace SHA-256", "MATCH" if same else "DIFFERENT")
+        sys.exit(0 if same else 1)
+    initial = tuple(map(int, filter(None, a.prefix.split(","))))
+    result = explore(a.binary, a.args, a.max_runs, a.max_steps, initial)
+    Path(a.json).parent.mkdir(parents=True, exist_ok=True)
+    Path(a.json).write_text(json.dumps(result, indent=2) + "\n")
+    write_report(result, Path(a.html))
+    print("SRR Explorer / QNX 8.0 host test")
+    print(result["schedules"], "unique schedules;", "complete" if result["complete"] else "run bound reached", "/", result["outcomes"])
+    print("Shortest observed witness:", result["shortest_observed_choices"], "choices /", result["trace"]["finding"])
+    print("JSON:", a.json, "HTML:", a.html)
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (ValueError, RuntimeError, subprocess.TimeoutExpired) as err:
+        print("SRR error:", err, file=sys.stderr); sys.exit(2)

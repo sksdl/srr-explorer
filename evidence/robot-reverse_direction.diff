@@ -1,0 +1,10 @@
+--- robot.c
++++ robot-reverse_direction.c
+@@ -14,6 +14,7 @@
+     int request = 0;
+     memcpy(&request, &msg, sizeof request);
+     if (request & 1) {
++            MsgSend(callback_coid, &request, sizeof request, NULL, 0);
+       MsgReply(rcvid, 3, NULL, 0); /* MUTATE_REPLY */
+     } else {
+       MsgReply(rcvid, 0, "sensor-ok", 10);

@@ -1,0 +1,11 @@
+--- alarm.c
++++ alarm-delete_reply.c
+@@ -14,7 +14,7 @@
+     int request = 0;
+     memcpy(&request, &msg, sizeof request);
+     if (request == 42) {
+-      MsgError(rcvid, EINVAL); /* MUTATE_REPLY */
++            SRR_RETURN(); /* mechanically deleted reply */
+     } else {
+       MsgReply(rcvid, 0, "sensor-ok", 10);
+     }

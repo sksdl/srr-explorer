@@ -1,0 +1,560 @@
+{
+  "schema": 1,
+  "binary": "sensor",
+  "args": [],
+  "max_steps": 60,
+  "max_runs": 3000,
+  "initial_prefix": [],
+  "runs": 18,
+  "schedules": 18,
+  "complete": true,
+  "frontier": 0,
+  "outcomes": {
+    "ok": 18
+  },
+  "elapsed_ms": 301.436,
+  "trace": {
+    "schema": 1,
+    "finding": "ok",
+    "reason": "all declared threads completed",
+    "checks": 0,
+    "failed_checks": 0,
+    "threads": [
+      "sensor",
+      "controller"
+    ],
+    "choices": [
+      {
+        "selected": 1,
+        "ready": [
+          0,
+          1
+        ]
+      },
+      {
+        "selected": 1,
+        "ready": [
+          0,
+          1
+        ]
+      },
+      {
+        "selected": 0,
+        "ready": [
+          0
+        ]
+      },
+      {
+        "selected": 0,
+        "ready": [
+          0
+        ]
+      },
+      {
+        "selected": 0,
+        "ready": [
+          0
+        ]
+      },
+      {
+        "selected": 0,
+        "ready": [
+          0,
+          1
+        ]
+      },
+      {
+        "selected": 1,
+        "ready": [
+          1
+        ]
+      },
+      {
+        "selected": 1,
+        "ready": [
+          1
+        ]
+      }
+    ],
+    "events": [
+      {
+        "step": 0,
+        "thread": -1,
+        "line": 0,
+        "file": "setup",
+        "op": "ChannelCreate",
+        "rcvid": 0,
+        "value": 1,
+        "detail": "local channel",
+        "states": [
+          "READY",
+          "READY"
+        ]
+      },
+      {
+        "step": 0,
+        "thread": -1,
+        "line": 0,
+        "file": "setup",
+        "op": "ConnectAttach",
+        "rcvid": 0,
+        "value": 1,
+        "detail": "local connection",
+        "states": [
+          "READY",
+          "READY"
+        ]
+      },
+      {
+        "step": 0,
+        "thread": -1,
+        "line": 0,
+        "file": "setup",
+        "op": "ChannelCreate",
+        "rcvid": 0,
+        "value": 2,
+        "detail": "local channel",
+        "states": [
+          "READY",
+          "READY"
+        ]
+      },
+      {
+        "step": 0,
+        "thread": -1,
+        "line": 0,
+        "file": "setup",
+        "op": "ConnectAttach",
+        "rcvid": 0,
+        "value": 2,
+        "detail": "local connection",
+        "states": [
+          "READY",
+          "READY"
+        ]
+      },
+      {
+        "step": 1,
+        "thread": 1,
+        "line": 0,
+        "file": "harness",
+        "op": "START",
+        "rcvid": 0,
+        "value": 0,
+        "detail": "declared thread begins",
+        "states": [
+          "READY",
+          "READY"
+        ]
+      },
+      {
+        "step": 2,
+        "thread": 1,
+        "line": 33,
+        "file": "examples/generated/sensor.c",
+        "op": "MsgSend",
+        "rcvid": 1,
+        "value": 0,
+        "detail": "sender waits for receive",
+        "states": [
+          "READY",
+          "SEND-blocked"
+        ]
+      },
+      {
+        "step": 3,
+        "thread": 0,
+        "line": 0,
+        "file": "harness",
+        "op": "START",
+        "rcvid": 0,
+        "value": 0,
+        "detail": "declared thread begins",
+        "states": [
+          "READY",
+          "SEND-blocked"
+        ]
+      },
+      {
+        "step": 4,
+        "thread": 0,
+        "line": 12,
+        "file": "examples/generated/sensor.c",
+        "op": "RECEIVED",
+        "rcvid": 1,
+        "value": 0,
+        "detail": "reply debt opens",
+        "states": [
+          "READY",
+          "REPLY-blocked"
+        ]
+      },
+      {
+        "step": 5,
+        "thread": 0,
+        "line": 17,
+        "file": "examples/generated/sensor.c",
+        "op": "MsgReply",
+        "rcvid": 1,
+        "value": 0,
+        "detail": "reply debt closes",
+        "states": [
+          "READY",
+          "READY"
+        ]
+      },
+      {
+        "step": 6,
+        "thread": 0,
+        "line": 24,
+        "file": "examples/generated/sensor.c",
+        "op": "EXIT",
+        "rcvid": 0,
+        "value": 0,
+        "detail": "declared thread returns",
+        "states": [
+          "DONE",
+          "READY"
+        ]
+      },
+      {
+        "step": 7,
+        "thread": 1,
+        "line": 33,
+        "file": "examples/generated/sensor.c",
+        "op": "RETURN",
+        "rcvid": 1,
+        "value": 7,
+        "detail": "blocked call resumes",
+        "states": [
+          "DONE",
+          "READY"
+        ]
+      },
+      {
+        "step": 8,
+        "thread": 1,
+        "line": 34,
+        "file": "examples/generated/sensor.c",
+        "op": "EXIT",
+        "rcvid": 0,
+        "value": 0,
+        "detail": "declared thread returns",
+        "states": [
+          "DONE",
+          "DONE"
+        ]
+      }
+    ],
+    "debt": [
+      {
+        "rcvid": 1,
+        "sender": 1,
+        "receiver": 0,
+        "closed": true,
+        "deferred": false
+      }
+    ],
+    "stdout": "",
+    "elapsed_ms": 4.412
+  },
+  "exemplars": {
+    "ok": {
+      "schema": 1,
+      "finding": "ok",
+      "reason": "all declared threads completed",
+      "checks": 0,
+      "failed_checks": 0,
+      "threads": [
+        "sensor",
+        "controller"
+      ],
+      "choices": [
+        {
+          "selected": 1,
+          "ready": [
+            0,
+            1
+          ]
+        },
+        {
+          "selected": 1,
+          "ready": [
+            0,
+            1
+          ]
+        },
+        {
+          "selected": 0,
+          "ready": [
+            0
+          ]
+        },
+        {
+          "selected": 0,
+          "ready": [
+            0
+          ]
+        },
+        {
+          "selected": 0,
+          "ready": [
+            0
+          ]
+        },
+        {
+          "selected": 0,
+          "ready": [
+            0,
+            1
+          ]
+        },
+        {
+          "selected": 1,
+          "ready": [
+            1
+          ]
+        },
+        {
+          "selected": 1,
+          "ready": [
+            1
+          ]
+        }
+      ],
+      "events": [
+        {
+          "step": 0,
+          "thread": -1,
+          "line": 0,
+          "file": "setup",
+          "op": "ChannelCreate",
+          "rcvid": 0,
+          "value": 1,
+          "detail": "local channel",
+          "states": [
+            "READY",
+            "READY"
+          ]
+        },
+        {
+          "step": 0,
+          "thread": -1,
+          "line": 0,
+          "file": "setup",
+          "op": "ConnectAttach",
+          "rcvid": 0,
+          "value": 1,
+          "detail": "local connection",
+          "states": [
+            "READY",
+            "READY"
+          ]
+        },
+        {
+          "step": 0,
+          "thread": -1,
+          "line": 0,
+          "file": "setup",
+          "op": "ChannelCreate",
+          "rcvid": 0,
+          "value": 2,
+          "detail": "local channel",
+          "states": [
+            "READY",
+            "READY"
+          ]
+        },
+        {
+          "step": 0,
+          "thread": -1,
+          "line": 0,
+          "file": "setup",
+          "op": "ConnectAttach",
+          "rcvid": 0,
+          "value": 2,
+          "detail": "local connection",
+          "states": [
+            "READY",
+            "READY"
+          ]
+        },
+        {
+          "step": 1,
+          "thread": 1,
+          "line": 0,
+          "file": "harness",
+          "op": "START",
+          "rcvid": 0,
+          "value": 0,
+          "detail": "declared thread begins",
+          "states": [
+            "READY",
+            "READY"
+          ]
+        },
+        {
+          "step": 2,
+          "thread": 1,
+          "line": 33,
+          "file": "examples/generated/sensor.c",
+          "op": "MsgSend",
+          "rcvid": 1,
+          "value": 0,
+          "detail": "sender waits for receive",
+          "states": [
+            "READY",
+            "SEND-blocked"
+          ]
+        },
+        {
+          "step": 3,
+          "thread": 0,
+          "line": 0,
+          "file": "harness",
+          "op": "START",
+          "rcvid": 0,
+          "value": 0,
+          "detail": "declared thread begins",
+          "states": [
+            "READY",
+            "SEND-blocked"
+          ]
+        },
+        {
+          "step": 4,
+          "thread": 0,
+          "line": 12,
+          "file": "examples/generated/sensor.c",
+          "op": "RECEIVED",
+          "rcvid": 1,
+          "value": 0,
+          "detail": "reply debt opens",
+          "states": [
+            "READY",
+            "REPLY-blocked"
+          ]
+        },
+        {
+          "step": 5,
+          "thread": 0,
+          "line": 17,
+          "file": "examples/generated/sensor.c",
+          "op": "MsgReply",
+          "rcvid": 1,
+          "value": 0,
+          "detail": "reply debt closes",
+          "states": [
+            "READY",
+            "READY"
+          ]
+        },
+        {
+          "step": 6,
+          "thread": 0,
+          "line": 24,
+          "file": "examples/generated/sensor.c",
+          "op": "EXIT",
+          "rcvid": 0,
+          "value": 0,
+          "detail": "declared thread returns",
+          "states": [
+            "DONE",
+            "READY"
+          ]
+        },
+        {
+          "step": 7,
+          "thread": 1,
+          "line": 33,
+          "file": "examples/generated/sensor.c",
+          "op": "RETURN",
+          "rcvid": 1,
+          "value": 7,
+          "detail": "blocked call resumes",
+          "states": [
+            "DONE",
+            "READY"
+          ]
+        },
+        {
+          "step": 8,
+          "thread": 1,
+          "line": 34,
+          "file": "examples/generated/sensor.c",
+          "op": "EXIT",
+          "rcvid": 0,
+          "value": 0,
+          "detail": "declared thread returns",
+          "states": [
+            "DONE",
+            "DONE"
+          ]
+        }
+      ],
+      "debt": [
+        {
+          "rcvid": 1,
+          "sender": 1,
+          "receiver": 0,
+          "closed": true,
+          "deferred": false
+        }
+      ],
+      "stdout": "",
+      "elapsed_ms": 4.412
+    }
+  },
+  "sources": {
+    "examples/generated/sensor.c": [
+      "/* Bounded robotic sensor request. Values are test inputs, not patient",
+      " * measurements. */",
+      "#include \"srr.h\"",
+      "#include <string.h>",
+      "static int chid, coid, callback_chid, callback_coid, pulse_mode;",
+      "static void *sensor(void *unused) {",
+      "  (void)unused;",
+      "  union {",
+      "    struct _pulse pulse;",
+      "    char bytes[64];",
+      "  } msg = {0};",
+      "  int rcvid = MsgReceive(chid, &msg, sizeof msg, NULL);",
+      "  if (rcvid > 0) {",
+      "    int request = 0;",
+      "    memcpy(&request, &msg, sizeof request);",
+      "    if (request < 0) {",
+      "      MsgReply(rcvid, 7, \"sensor-error\", 13); /* MUTATE_REPLY */",
+      "    } else {",
+      "      MsgReply(rcvid, 0, \"sensor-ok\", 10);",
+      "    }",
+      "  } else if (rcvid == 0) {",
+      "    (void)msg.pulse.value.sival_int; /* MUTATE_PULSE */",
+      "  }",
+      "  SRR_RETURN();",
+      "}",
+      "static void *controller(void *unused) {",
+      "  (void)unused;",
+      "  int request = -1;",
+      "  char reply[32] = {0};",
+      "  if (pulse_mode)",
+      "    MsgSendPulse(coid, 10, 12, 99);",
+      "  else",
+      "    (void)MsgSend(coid, &request, sizeof request, reply, sizeof reply);",
+      "  SRR_RETURN();",
+      "}",
+      "int main(int argc, char **argv) {",
+      "  pulse_mode = argc > 1 && !strcmp(argv[1], \"pulse\");",
+      "  chid = ChannelCreate(0);",
+      "  coid = ConnectAttach(0, 0, chid, _NTO_SIDE_CHANNEL, 0);",
+      "  callback_chid = ChannelCreate(0);",
+      "  callback_coid = ConnectAttach(0, 0, callback_chid, _NTO_SIDE_CHANNEL, 0);",
+      "  srr_bind(chid, 0);",
+      "  srr_bind(callback_chid, 1);",
+      "  srr_thread threads[] = {{\"sensor\", sensor, NULL, 10},",
+      "                          {\"controller\", controller, NULL, 10}};",
+      "  return srr_run(threads, 2);",
+      "}"
+    ]
+  },
+  "shortest_observed_choices": 8
+}

@@ -1,0 +1,11 @@
+--- robot.c
++++ robot-delete_reply.c
+@@ -14,7 +14,7 @@
+     int request = 0;
+     memcpy(&request, &msg, sizeof request);
+     if (request & 1) {
+-      MsgReply(rcvid, 3, NULL, 0); /* MUTATE_REPLY */
++            SRR_RETURN(); /* mechanically deleted reply */
+     } else {
+       MsgReply(rcvid, 0, "sensor-ok", 10);
+     }

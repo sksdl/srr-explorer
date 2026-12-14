@@ -1,0 +1,37 @@
+{
+  "sdk": "QNX SDP 8.0",
+  "variant": "gcc_ntox86_64",
+  "compiler_found": true,
+  "build_status": "passed",
+  "build_host": "Linux x86_64",
+  "qcc_version": "Toolchain: 12.2.0 Version: gcc_ntox86_64",
+  "exit_code": 0,
+  "binaries": [
+    "pipeline",
+    "pipeline-delete_reply",
+    "scenarios",
+    "sensor",
+    "sensor-delete_reply"
+  ],
+  "target": {
+    "uname": "QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64",
+    "machine": "QEMU 6.2 x86_64, TCG (no KVM), image from mkqnximage --type=qemu --arch=x86_64",
+    "normal_runs": 10,
+    "normal_runs_completed": 10,
+    "delete_reply_reply_blocked_threads": [
+      {
+        "pid": "426002",
+        "tid": "3",
+        "name": "./sensor-delete_reply",
+        "state": "REPLY",
+        "blocked_on": "426002"
+      }
+    ],
+    "logs": [
+      "evidence/qnx-target.log",
+      "evidence/qnx-missing-reply.log",
+      "evidence/qnx-qemu-session.log"
+    ]
+  },
+  "target_run": true
+}

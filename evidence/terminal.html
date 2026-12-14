@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+    *{box-sizing:border-box}body{background:#fff;margin:0;font:18px/1.65 -apple-system,sans-serif;color:#1d3028;padding:36px}
+    header{border-top:5px solid #175847;padding-top:20px}h1{font-size:28px;margin:0 0 8px}p{font-size:16px;color:#5a685f}
+    pre{font:17px/1.65 ui-monospace,Menlo,monospace;border:1px solid #bdccc4;background:#f4f8f5;padding:22px;white-space:pre-wrap;overflow-wrap:anywhere}
+    footer{font-size:14px;color:#596b5d} </style><header><h1>SRR Explorer on macOS</h1><p>Captured output from actual host CLI commands.</p></header><pre>$ ./srr-explore explore build/sensor-delete_reply --json evidence/demo.json --html evidence/demo.html
+SRR Explorer / QNX 8.0 host test
+6 unique schedules; complete / {&#x27;missing_reply&#x27;: 6}
+Shortest observed witness: 5 choices / missing_reply
+JSON: evidence/demo.json HTML: evidence/demo.html
+
+$ ./srr-explore replay build/sensor-delete_reply evidence/demo.json
+Replay missing_reply / trace SHA-256 MATCH
+
+$ python3 tools/verify.py
+Independent trace checks: 142 passed
+</pre><footer>QNX 8.0 IPC inspection · Apple Clang · build → inspect → replay</footer></html>

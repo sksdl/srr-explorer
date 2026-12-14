@@ -1,0 +1,29 @@
+#!/usr/bin/expect -f
+# Boot the mkqnximage QEMU image (no KVM, no network), run run-smoke.sh on the
+# QNX 8.0 target over the serial console and save the console log.
+# Usage: expect qnx/run-qemu.exp <vm-dir> <log-file>
+set vmdir [lindex $argv 0]
+set logf [lindex $argv 1]
+set timeout 900
+log_file -noappend $logf
+cd $vmdir
+spawn qemu-system-x86_64 -smp 2 -cpu max -m 1G -nographic -serial mon:stdio -kernel output/ifs.bin -drive file=output/disk-qemu.vmdk,if=ide,id=drv0 -object rng-random,filename=/dev/urandom,id=rng0 -device virtio-rng-pci,rng=rng0
+expect {
+  "Startup complete" {}
+  timeout { puts "BOOT TIMEOUT"; exit 2 }
+}
+sleep 3
+send "\r"
+set timeout 60
+expect {
+  "login:" { send "qnxuser\r"; expect "assword:" { send "qnxuser\r" }; exp_continue }
+  -re {[#$] $} {}
+  timeout { send "\r"; exp_continue }
+}
+set timeout 300
+foreach c {"uname -a" "id" "cd /data/home/qnxuser/srr && ls -l" "sh run-smoke.sh" "echo ===TARGET===; cat qnx-target.log" "echo ===MISSING===; cat qnx-missing-reply.log" "echo ===DONE==="} {
+  send "$c\r"
+  expect -re {[#$] $}
+}
+send "\001x"
+expect eof

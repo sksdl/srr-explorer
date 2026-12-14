@@ -1,0 +1,11 @@
+--- pipeline.c
++++ pipeline-reply_to_pulse.c
+@@ -37,7 +37,7 @@
+     }
+   } else if (rcvid == 0) {
+     MsgSendPulse(backend_coid, 10, 12, 99);
+-    (void)msg.pulse.value.sival_int; /* MUTATE_PULSE */
++    MsgReply(rcvid, 0, NULL, 0); /* inserted pulse reply */
+   }
+   SRR_RETURN();
+ }

@@ -1,0 +1,6 @@
+[uid=0 gid=0 perms=755] home/qnxuser/srr/sensor=../build/qnx/sensor
+[uid=0 gid=0 perms=755] home/qnxuser/srr/pipeline=../build/qnx/pipeline
+[uid=0 gid=0 perms=755] home/qnxuser/srr/scenarios=../build/qnx/scenarios
+[uid=0 gid=0 perms=755] home/qnxuser/srr/sensor-delete_reply=../build/qnx/sensor-delete_reply
+[uid=0 gid=0 perms=755] home/qnxuser/srr/pipeline-delete_reply=../build/qnx/pipeline-delete_reply
+[uid=0 gid=0 perms=755] home/qnxuser/srr/run-smoke.sh=../qnx/run-smoke.sh

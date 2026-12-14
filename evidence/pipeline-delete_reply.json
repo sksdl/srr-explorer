@@ -1,0 +1,822 @@
+{
+  "schema": 1,
+  "binary": "pipeline-delete_reply",
+  "args": [],
+  "max_steps": 60,
+  "max_runs": 3000,
+  "initial_prefix": [],
+  "runs": 441,
+  "schedules": 441,
+  "complete": true,
+  "frontier": 0,
+  "outcomes": {
+    "missing_reply": 441
+  },
+  "elapsed_ms": 1203.999,
+  "trace": {
+    "schema": 1,
+    "finding": "missing_reply",
+    "reason": "receiver exited with an undelegated reply debt",
+    "checks": 0,
+    "failed_checks": 0,
+    "threads": [
+      "front",
+      "client",
+      "backend"
+    ],
+    "choices": [
+      {
+        "selected": 1,
+        "ready": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "selected": 1,
+        "ready": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "selected": 0,
+        "ready": [
+          0,
+          2
+        ]
+      },
+      {
+        "selected": 0,
+        "ready": [
+          0,
+          2
+        ]
+      },
+      {
+        "selected": 0,
+        "ready": [
+          0,
+          2
+        ]
+      },
+      {
+        "selected": 2,
+        "ready": [
+          2
+        ]
+      },
+      {
+        "selected": 2,
+        "ready": [
+          2
+        ]
+      },
+      {
+        "selected": 2,
+        "ready": [
+          2
+        ]
+      },
+      {
+        "selected": 0,
+        "ready": [
+          0,
+          2
+        ]
+      },
+      {
+        "selected": 0,
+        "ready": [
+          0,
+          2
+        ]
+      },
+      {
+        "selected": 2,
+        "ready": [
+          2
+        ]
+      }
+    ],
+    "events": [
+      {
+        "step": 0,
+        "thread": -1,
+        "line": 0,
+        "file": "setup",
+        "op": "ChannelCreate",
+        "rcvid": 0,
+        "value": 1,
+        "detail": "local channel",
+        "states": [
+          "READY",
+          "READY",
+          "READY"
+        ]
+      },
+      {
+        "step": 0,
+        "thread": -1,
+        "line": 0,
+        "file": "setup",
+        "op": "ConnectAttach",
+        "rcvid": 0,
+        "value": 1,
+        "detail": "local connection",
+        "states": [
+          "READY",
+          "READY",
+          "READY"
+        ]
+      },
+      {
+        "step": 0,
+        "thread": -1,
+        "line": 0,
+        "file": "setup",
+        "op": "ChannelCreate",
+        "rcvid": 0,
+        "value": 2,
+        "detail": "local channel",
+        "states": [
+          "READY",
+          "READY",
+          "READY"
+        ]
+      },
+      {
+        "step": 0,
+        "thread": -1,
+        "line": 0,
+        "file": "setup",
+        "op": "ConnectAttach",
+        "rcvid": 0,
+        "value": 2,
+        "detail": "local connection",
+        "states": [
+          "READY",
+          "READY",
+          "READY"
+        ]
+      },
+      {
+        "step": 0,
+        "thread": -1,
+        "line": 0,
+        "file": "setup",
+        "op": "ChannelCreate",
+        "rcvid": 0,
+        "value": 3,
+        "detail": "local channel",
+        "states": [
+          "READY",
+          "READY",
+          "READY"
+        ]
+      },
+      {
+        "step": 0,
+        "thread": -1,
+        "line": 0,
+        "file": "setup",
+        "op": "ConnectAttach",
+        "rcvid": 0,
+        "value": 3,
+        "detail": "local connection",
+        "states": [
+          "READY",
+          "READY",
+          "READY"
+        ]
+      },
+      {
+        "step": 1,
+        "thread": 1,
+        "line": 0,
+        "file": "harness",
+        "op": "START",
+        "rcvid": 0,
+        "value": 0,
+        "detail": "declared thread begins",
+        "states": [
+          "READY",
+          "READY",
+          "READY"
+        ]
+      },
+      {
+        "step": 2,
+        "thread": 1,
+        "line": 52,
+        "file": "examples/generated/pipeline-delete_reply.c",
+        "op": "MsgSend",
+        "rcvid": 1,
+        "value": 0,
+        "detail": "sender waits for receive",
+        "states": [
+          "READY",
+          "SEND-blocked",
+          "READY"
+        ]
+      },
+      {
+        "step": 3,
+        "thread": 0,
+        "line": 0,
+        "file": "harness",
+        "op": "START",
+        "rcvid": 0,
+        "value": 0,
+        "detail": "declared thread begins",
+        "states": [
+          "READY",
+          "SEND-blocked",
+          "READY"
+        ]
+      },
+      {
+        "step": 4,
+        "thread": 0,
+        "line": 26,
+        "file": "examples/generated/pipeline-delete_reply.c",
+        "op": "RECEIVED",
+        "rcvid": 1,
+        "value": 0,
+        "detail": "reply debt opens",
+        "states": [
+          "READY",
+          "REPLY-blocked",
+          "READY"
+        ]
+      },
+      {
+        "step": 5,
+        "thread": 0,
+        "line": 32,
+        "file": "examples/generated/pipeline-delete_reply.c",
+        "op": "MsgSend",
+        "rcvid": 2,
+        "value": 0,
+        "detail": "sender waits for receive",
+        "states": [
+          "SEND-blocked",
+          "REPLY-blocked",
+          "READY"
+        ]
+      },
+      {
+        "step": 6,
+        "thread": 2,
+        "line": 0,
+        "file": "harness",
+        "op": "START",
+        "rcvid": 0,
+        "value": 0,
+        "detail": "declared thread begins",
+        "states": [
+          "SEND-blocked",
+          "REPLY-blocked",
+          "READY"
+        ]
+      },
+      {
+        "step": 7,
+        "thread": 2,
+        "line": 14,
+        "file": "examples/generated/pipeline-delete_reply.c",
+        "op": "RECEIVED",
+        "rcvid": 2,
+        "value": 0,
+        "detail": "reply debt opens",
+        "states": [
+          "REPLY-blocked",
+          "REPLY-blocked",
+          "READY"
+        ]
+      },
+      {
+        "step": 8,
+        "thread": 2,
+        "line": 16,
+        "file": "examples/generated/pipeline-delete_reply.c",
+        "op": "MsgReply",
+        "rcvid": 2,
+        "value": 0,
+        "detail": "reply debt closes",
+        "states": [
+          "READY",
+          "REPLY-blocked",
+          "READY"
+        ]
+      },
+      {
+        "step": 9,
+        "thread": 0,
+        "line": 32,
+        "file": "examples/generated/pipeline-delete_reply.c",
+        "op": "RETURN",
+        "rcvid": 2,
+        "value": 0,
+        "detail": "blocked call resumes",
+        "states": [
+          "READY",
+          "REPLY-blocked",
+          "READY"
+        ]
+      },
+      {
+        "step": 10,
+        "thread": 0,
+        "line": 34,
+        "file": "examples/generated/pipeline-delete_reply.c",
+        "op": "EXIT",
+        "rcvid": 0,
+        "value": 0,
+        "detail": "declared thread returns",
+        "states": [
+          "DONE",
+          "REPLY-blocked",
+          "READY"
+        ]
+      },
+      {
+        "step": 11,
+        "thread": 2,
+        "line": 17,
+        "file": "examples/generated/pipeline-delete_reply.c",
+        "op": "EXIT",
+        "rcvid": 0,
+        "value": 0,
+        "detail": "declared thread returns",
+        "states": [
+          "DONE",
+          "REPLY-blocked",
+          "DONE"
+        ]
+      }
+    ],
+    "debt": [
+      {
+        "rcvid": 1,
+        "sender": 1,
+        "receiver": 0,
+        "closed": false,
+        "deferred": false
+      },
+      {
+        "rcvid": 2,
+        "sender": 0,
+        "receiver": 2,
+        "closed": true,
+        "deferred": false
+      }
+    ],
+    "stdout": "",
+    "elapsed_ms": 3.563
+  },
+  "exemplars": {
+    "missing_reply": {
+      "schema": 1,
+      "finding": "missing_reply",
+      "reason": "receiver exited with an undelegated reply debt",
+      "checks": 0,
+      "failed_checks": 0,
+      "threads": [
+        "front",
+        "client",
+        "backend"
+      ],
+      "choices": [
+        {
+          "selected": 1,
+          "ready": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "selected": 1,
+          "ready": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "selected": 0,
+          "ready": [
+            0,
+            2
+          ]
+        },
+        {
+          "selected": 0,
+          "ready": [
+            0,
+            2
+          ]
+        },
+        {
+          "selected": 0,
+          "ready": [
+            0,
+            2
+          ]
+        },
+        {
+          "selected": 2,
+          "ready": [
+            2
+          ]
+        },
+        {
+          "selected": 2,
+          "ready": [
+            2
+          ]
+        },
+        {
+          "selected": 2,
+          "ready": [
+            2
+          ]
+        },
+        {
+          "selected": 0,
+          "ready": [
+            0,
+            2
+          ]
+        },
+        {
+          "selected": 0,
+          "ready": [
+            0,
+            2
+          ]
+        },
+        {
+          "selected": 2,
+          "ready": [
+            2
+          ]
+        }
+      ],
+      "events": [
+        {
+          "step": 0,
+          "thread": -1,
+          "line": 0,
+          "file": "setup",
+          "op": "ChannelCreate",
+          "rcvid": 0,
+          "value": 1,
+          "detail": "local channel",
+          "states": [
+            "READY",
+            "READY",
+            "READY"
+          ]
+        },
+        {
+          "step": 0,
+          "thread": -1,
+          "line": 0,
+          "file": "setup",
+          "op": "ConnectAttach",
+          "rcvid": 0,
+          "value": 1,
+          "detail": "local connection",
+          "states": [
+            "READY",
+            "READY",
+            "READY"
+          ]
+        },
+        {
+          "step": 0,
+          "thread": -1,
+          "line": 0,
+          "file": "setup",
+          "op": "ChannelCreate",
+          "rcvid": 0,
+          "value": 2,
+          "detail": "local channel",
+          "states": [
+            "READY",
+            "READY",
+            "READY"
+          ]
+        },
+        {
+          "step": 0,
+          "thread": -1,
+          "line": 0,
+          "file": "setup",
+          "op": "ConnectAttach",
+          "rcvid": 0,
+          "value": 2,
+          "detail": "local connection",
+          "states": [
+            "READY",
+            "READY",
+            "READY"
+          ]
+        },
+        {
+          "step": 0,
+          "thread": -1,
+          "line": 0,
+          "file": "setup",
+          "op": "ChannelCreate",
+          "rcvid": 0,
+          "value": 3,
+          "detail": "local channel",
+          "states": [
+            "READY",
+            "READY",
+            "READY"
+          ]
+        },
+        {
+          "step": 0,
+          "thread": -1,
+          "line": 0,
+          "file": "setup",
+          "op": "ConnectAttach",
+          "rcvid": 0,
+          "value": 3,
+          "detail": "local connection",
+          "states": [
+            "READY",
+            "READY",
+            "READY"
+          ]
+        },
+        {
+          "step": 1,
+          "thread": 1,
+          "line": 0,
+          "file": "harness",
+          "op": "START",
+          "rcvid": 0,
+          "value": 0,
+          "detail": "declared thread begins",
+          "states": [
+            "READY",
+            "READY",
+            "READY"
+          ]
+        },
+        {
+          "step": 2,
+          "thread": 1,
+          "line": 52,
+          "file": "examples/generated/pipeline-delete_reply.c",
+          "op": "MsgSend",
+          "rcvid": 1,
+          "value": 0,
+          "detail": "sender waits for receive",
+          "states": [
+            "READY",
+            "SEND-blocked",
+            "READY"
+          ]
+        },
+        {
+          "step": 3,
+          "thread": 0,
+          "line": 0,
+          "file": "harness",
+          "op": "START",
+          "rcvid": 0,
+          "value": 0,
+          "detail": "declared thread begins",
+          "states": [
+            "READY",
+            "SEND-blocked",
+            "READY"
+          ]
+        },
+        {
+          "step": 4,
+          "thread": 0,
+          "line": 26,
+          "file": "examples/generated/pipeline-delete_reply.c",
+          "op": "RECEIVED",
+          "rcvid": 1,
+          "value": 0,
+          "detail": "reply debt opens",
+          "states": [
+            "READY",
+            "REPLY-blocked",
+            "READY"
+          ]
+        },
+        {
+          "step": 5,
+          "thread": 0,
+          "line": 32,
+          "file": "examples/generated/pipeline-delete_reply.c",
+          "op": "MsgSend",
+          "rcvid": 2,
+          "value": 0,
+          "detail": "sender waits for receive",
+          "states": [
+            "SEND-blocked",
+            "REPLY-blocked",
+            "READY"
+          ]
+        },
+        {
+          "step": 6,
+          "thread": 2,
+          "line": 0,
+          "file": "harness",
+          "op": "START",
+          "rcvid": 0,
+          "value": 0,
+          "detail": "declared thread begins",
+          "states": [
+            "SEND-blocked",
+            "REPLY-blocked",
+            "READY"
+          ]
+        },
+        {
+          "step": 7,
+          "thread": 2,
+          "line": 14,
+          "file": "examples/generated/pipeline-delete_reply.c",
+          "op": "RECEIVED",
+          "rcvid": 2,
+          "value": 0,
+          "detail": "reply debt opens",
+          "states": [
+            "REPLY-blocked",
+            "REPLY-blocked",
+            "READY"
+          ]
+        },
+        {
+          "step": 8,
+          "thread": 2,
+          "line": 16,
+          "file": "examples/generated/pipeline-delete_reply.c",
+          "op": "MsgReply",
+          "rcvid": 2,
+          "value": 0,
+          "detail": "reply debt closes",
+          "states": [
+            "READY",
+            "REPLY-blocked",
+            "READY"
+          ]
+        },
+        {
+          "step": 9,
+          "thread": 0,
+          "line": 32,
+          "file": "examples/generated/pipeline-delete_reply.c",
+          "op": "RETURN",
+          "rcvid": 2,
+          "value": 0,
+          "detail": "blocked call resumes",
+          "states": [
+            "READY",
+            "REPLY-blocked",
+            "READY"
+          ]
+        },
+        {
+          "step": 10,
+          "thread": 0,
+          "line": 34,
+          "file": "examples/generated/pipeline-delete_reply.c",
+          "op": "EXIT",
+          "rcvid": 0,
+          "value": 0,
+          "detail": "declared thread returns",
+          "states": [
+            "DONE",
+            "REPLY-blocked",
+            "READY"
+          ]
+        },
+        {
+          "step": 11,
+          "thread": 2,
+          "line": 17,
+          "file": "examples/generated/pipeline-delete_reply.c",
+          "op": "EXIT",
+          "rcvid": 0,
+          "value": 0,
+          "detail": "declared thread returns",
+          "states": [
+            "DONE",
+            "REPLY-blocked",
+            "DONE"
+          ]
+        }
+      ],
+      "debt": [
+        {
+          "rcvid": 1,
+          "sender": 1,
+          "receiver": 0,
+          "closed": false,
+          "deferred": false
+        },
+        {
+          "rcvid": 2,
+          "sender": 0,
+          "receiver": 2,
+          "closed": true,
+          "deferred": false
+        }
+      ],
+      "stdout": "",
+      "elapsed_ms": 3.563
+    }
+  },
+  "sources": {
+    "examples/generated/pipeline-delete_reply.c": [
+      "/* A front-end service forwards a request to a separate processing stage. */",
+      "#include \"srr.h\"",
+      "#include <string.h>",
+      "",
+      "static int chid, coid, backend_chid, backend_coid, callback_chid, callback_coid;",
+      "static int pulse_mode;",
+      "",
+      "static void *backend(void *unused) {",
+      "  (void)unused;",
+      "  union {",
+      "    struct _pulse pulse;",
+      "    char bytes[64];",
+      "  } msg = {0};",
+      "  int r = MsgReceive(backend_chid, &msg, sizeof msg, NULL);",
+      "  if (r > 0)",
+      "    MsgReply(r, 0, \"processed\", 10);",
+      "  SRR_RETURN();",
+      "}",
+      "",
+      "static void *front(void *unused) {",
+      "  (void)unused;",
+      "  union {",
+      "    struct _pulse pulse;",
+      "    char bytes[64];",
+      "  } msg = {0};",
+      "  int rcvid = MsgReceive(chid, &msg, sizeof msg, NULL);",
+      "  if (rcvid > 0) {",
+      "    int request = 0;",
+      "    char processed[32] = {0};",
+      "    memcpy(&request, &msg, sizeof request);",
+      "    MsgSend(backend_coid, &request, sizeof request, processed,",
+      "            sizeof processed);",
+      "    if (request < 0) {",
+      "            SRR_RETURN(); /* mechanically deleted reply */",
+      "    } else {",
+      "      MsgReply(rcvid, 0, processed, sizeof processed);",
+      "    }",
+      "  } else if (rcvid == 0) {",
+      "    MsgSendPulse(backend_coid, 10, 12, 99);",
+      "    (void)msg.pulse.value.sival_int; /* MUTATE_PULSE */",
+      "  }",
+      "  SRR_RETURN();",
+      "}",
+      "",
+      "static void *client(void *unused) {",
+      "  (void)unused;",
+      "  int request = -1;",
+      "  char reply[32] = {0};",
+      "  if (pulse_mode)",
+      "    MsgSendPulse(coid, 10, 12, 99);",
+      "  else",
+      "    MsgSend(coid, &request, sizeof request, reply, sizeof reply);",
+      "  SRR_RETURN();",
+      "}",
+      "",
+      "int main(int argc, char **argv) {",
+      "  pulse_mode = argc > 1 && !strcmp(argv[1], \"pulse\");",
+      "  chid = ChannelCreate(0);",
+      "  coid = ConnectAttach(0, 0, chid, _NTO_SIDE_CHANNEL, 0);",
+      "  callback_chid = ChannelCreate(0);",
+      "  callback_coid = ConnectAttach(0, 0, callback_chid, _NTO_SIDE_CHANNEL, 0);",
+      "  backend_chid = ChannelCreate(0);",
+      "  backend_coid = ConnectAttach(0, 0, backend_chid, _NTO_SIDE_CHANNEL, 0);",
+      "  srr_bind(chid, 0);",
+      "  srr_bind(callback_chid, 1);",
+      "  srr_bind(backend_chid, 2);",
+      "  srr_thread threads[] = {{\"front\", front, NULL, 10},",
+      "                          {\"client\", client, NULL, 10},",
+      "                          {\"backend\", backend, NULL, 10}};",
+      "  return srr_run(threads, 3);",
+      "}"
+    ]
+  },
+  "shortest_observed_choices": 11
+}

@@ -1,0 +1,71 @@
+spawn qemu-system-x86_64 -smp 2 -cpu max -m 1G -nographic -serial mon:stdio -kernel output/ifs.bin -drive file=output/disk-qemu.vmdk,if=ide,id=drv0 -object rng-random,filename=/dev/urandom,id=rng0 -device virtio-rng-pci,rng=rng0
+c[?7l[2J[0mSeaBIOS (version 1.15.0-1)
+
+
+iPXE (https://ipxe.org) 00:03.0 CA00 PCI2.10 PnP PMM+3FF8B2F0+3FECB2F0 CA00
+Press Ctrl-B to configure iPXE (PCI 00:03.0)...                                                                               
+
+
+Booting from ROM..
+non UEFI or UEFI+CSM boot
+ACPI table not found (0x4746434d)
+System behaves poorly without PCID support.
+overriding mask for controller 2, vector_base 0
+---> Starting slogger2
+---> Starting PCI Services
+---> Starting fsevmgr
+---> Starting devb
+# ---> Mounting file systems
+Path=0 - Intel 82371SB
+ target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+
+Path=1 - Intel 82371SB
+ target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+
+---> Mounting file systems
+---> Starting Networking
+if_up: tries exhausted
+ifconfig: interface vtnet0 does not exist
+no valid interfaces found
+---> Starting sshd
+---> Starting misc
+
+To exit QEMU, type <ctrl>a x
+
+[?7hProcess count:22
+Startup complete
+QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+
+# uname -a
+QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+# id
+uid=0(root) gid=0(root) groups=0(root)
+# cd /data/home/qnxuser/srr && ls -l
+total 160
+-rwxr-xr-x  1 root root 14288 2026-12-14 13:21 pipeline
+-rwxr-xr-x  1 root root 14304 2026-12-14 13:21 pipeline-delete_reply
+-rwxr-xr-x  1 root root   802 2026-11-15 19:28 run-smoke.sh
+-rwxr-xr-x  1 root root 23568 2026-12-14 13:21 scenarios
+-rwxr-xr-x  1 root root 14184 2026-12-14 13:21 sensor
+-rwxr-xr-x  1 root root 14200 2026-12-14 13:21 sensor-delete_reply
+# sh run-smoke.sh
+Saved qnx-target.log and qnx-missing-reply.log; inspect REPLY-blocked.
+# echo ===TARGET===; cat qnx-target.log
+===TARGET===
+QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+NATIVE_QNX8 checks=0 failed=0 completed
+NATIVE_QNX8 checks=0 failed=0 completed
+NATIVE_QNX8 checks=0 failed=0 completed
+NATIVE_QNX8 checks=0 failed=0 completed
+NATIVE_QNX8 checks=6 failed=0 completed
+NATIVE_QNX8 checks=5 failed=0 completed
+NATIVE_QNX8 checks=3 failed=0 completed
+NATIVE_QNX8 checks=3 failed=0 completed
+NATIVE_QNX8 checks=2 failed=0 completed
+NATIVE_QNX8 checks=2 failed=0 completed
+# echo ===MISSING===; cat qnx-missing-reply.log
+===MISSING===
+     pid tid name                         thread name          STATE          Blocked                     
+  426002   1 ./sensor-delete_reply        1                    JOIN           3                           
+  426002   3 ./sensor-delete_reply        3                    REPLY          426002                      
+# echo ===DONE===
+===DONE===
+# QEMU: Terminated

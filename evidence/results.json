@@ -1,0 +1,475 @@
+{
+  "host": "macOS-15.7.8-arm64-arm-64bit-Mach-O",
+  "python": "3.14.6",
+  "compiler": "Apple clang version 17.0.0 (clang-1700.4.4.1)",
+  "conformance": {
+    "cases": 10,
+    "assertions": 36,
+    "passed": 36,
+    "normal_cases": 2,
+    "normal_schedules": 9639,
+    "false_positives": 0
+  },
+  "scenarios": [
+    {
+      "case": "reply",
+      "outcomes": {
+        "ok": 36
+      },
+      "schedules": 36,
+      "complete": true,
+      "elapsed_ms": 460.489,
+      "max_runs": 3000,
+      "max_steps": 60,
+      "frontier": 0,
+      "shortest_choices": 9,
+      "checks": 6
+    },
+    {
+      "case": "error",
+      "outcomes": {
+        "ok": 18
+      },
+      "schedules": 18,
+      "complete": true,
+      "elapsed_ms": 37.284,
+      "max_runs": 3000,
+      "max_steps": 60,
+      "frontier": 0,
+      "shortest_choices": 8,
+      "checks": 5
+    },
+    {
+      "case": "pulse",
+      "outcomes": {
+        "ok": 19
+      },
+      "schedules": 19,
+      "complete": true,
+      "elapsed_ms": 38.261,
+      "max_runs": 3000,
+      "max_steps": 60,
+      "frontier": 0,
+      "shortest_choices": 6,
+      "checks": 3
+    },
+    {
+      "case": "pulse-only",
+      "outcomes": {
+        "ok": 19
+      },
+      "schedules": 19,
+      "complete": true,
+      "elapsed_ms": 37.845,
+      "max_runs": 3000,
+      "max_steps": 60,
+      "frontier": 0,
+      "shortest_choices": 6,
+      "checks": 3
+    },
+    {
+      "case": "short-pulse",
+      "outcomes": {
+        "ok": 19
+      },
+      "schedules": 19,
+      "complete": true,
+      "elapsed_ms": 37.475,
+      "max_runs": 3000,
+      "max_steps": 60,
+      "frontier": 0,
+      "shortest_choices": 6,
+      "checks": 2
+    },
+    {
+      "case": "errors",
+      "outcomes": {
+        "ok": 1
+      },
+      "schedules": 1,
+      "complete": true,
+      "elapsed_ms": 2.498,
+      "max_runs": 3000,
+      "max_steps": 60,
+      "frontier": 0,
+      "shortest_choices": 9,
+      "checks": 6
+    },
+    {
+      "case": "named",
+      "outcomes": {
+        "ok": 40
+      },
+      "schedules": 40,
+      "complete": true,
+      "elapsed_ms": 80.934,
+      "max_runs": 3000,
+      "max_steps": 60,
+      "frontier": 0,
+      "shortest_choices": 10,
+      "checks": 5
+    },
+    {
+      "case": "trunc",
+      "outcomes": {
+        "ok": 18
+      },
+      "schedules": 18,
+      "complete": true,
+      "elapsed_ms": 37.128,
+      "max_runs": 3000,
+      "max_steps": 60,
+      "frontier": 0,
+      "shortest_choices": 8,
+      "checks": 2
+    },
+    {
+      "case": "delay",
+      "outcomes": {
+        "ok": 6975
+      },
+      "schedules": 6975,
+      "complete": true,
+      "elapsed_ms": 14840.167,
+      "max_runs": 12000,
+      "max_steps": 60,
+      "frontier": 0,
+      "shortest_choices": 12,
+      "checks": 2
+    },
+    {
+      "case": "delegate",
+      "outcomes": {
+        "ok": 2664
+      },
+      "schedules": 2664,
+      "complete": true,
+      "elapsed_ms": 5666.337,
+      "max_runs": 3000,
+      "max_steps": 60,
+      "frontier": 0,
+      "shortest_choices": 12,
+      "checks": 2
+    },
+    {
+      "case": "unresolved",
+      "outcomes": {
+        "unresolved": 6
+      },
+      "schedules": 6,
+      "complete": true,
+      "elapsed_ms": 12.047,
+      "max_runs": 3000,
+      "max_steps": 60,
+      "frontier": 0,
+      "shortest_choices": 5,
+      "checks": 0
+    },
+    {
+      "case": "cycle",
+      "outcomes": {
+        "send_cycle": 6
+      },
+      "schedules": 6,
+      "complete": true,
+      "elapsed_ms": 12.336,
+      "max_runs": 3000,
+      "max_steps": 60,
+      "frontier": 0,
+      "shortest_choices": 5,
+      "checks": 0
+    },
+    {
+      "case": "priority",
+      "outcomes": {
+        "ok": 63
+      },
+      "schedules": 63,
+      "complete": true,
+      "elapsed_ms": 130.673,
+      "max_runs": 3000,
+      "max_steps": 60,
+      "frontier": 0,
+      "shortest_choices": 14,
+      "checks": 1
+    },
+    {
+      "case": "pulse-filter",
+      "outcomes": {
+        "ok": 24
+      },
+      "schedules": 24,
+      "complete": true,
+      "elapsed_ms": 49.343,
+      "max_runs": 3000,
+      "max_steps": 60,
+      "frontier": 0,
+      "shortest_choices": 12,
+      "checks": 3
+    },
+    {
+      "case": "delegate-cycle-escape",
+      "outcomes": {
+        "ok": 21
+      },
+      "schedules": 21,
+      "complete": true,
+      "elapsed_ms": 46.085,
+      "max_runs": 3000,
+      "max_steps": 60,
+      "frontier": 0,
+      "shortest_choices": 16,
+      "checks": 5
+    }
+  ],
+  "baseline": [
+    {
+      "program": "sensor",
+      "mode": "message",
+      "schedules": 18,
+      "outcomes": {
+        "ok": 18
+      },
+      "complete": true
+    },
+    {
+      "program": "sensor",
+      "mode": "pulse",
+      "schedules": 19,
+      "outcomes": {
+        "ok": 19
+      },
+      "complete": true
+    },
+    {
+      "program": "alarm",
+      "mode": "message",
+      "schedules": 18,
+      "outcomes": {
+        "ok": 18
+      },
+      "complete": true
+    },
+    {
+      "program": "alarm",
+      "mode": "pulse",
+      "schedules": 19,
+      "outcomes": {
+        "ok": 19
+      },
+      "complete": true
+    },
+    {
+      "program": "robot",
+      "mode": "message",
+      "schedules": 18,
+      "outcomes": {
+        "ok": 18
+      },
+      "complete": true
+    },
+    {
+      "program": "robot",
+      "mode": "pulse",
+      "schedules": 19,
+      "outcomes": {
+        "ok": 19
+      },
+      "complete": true
+    },
+    {
+      "program": "pipeline",
+      "mode": "message",
+      "schedules": 2646,
+      "outcomes": {
+        "ok": 2646
+      },
+      "complete": true
+    },
+    {
+      "program": "pipeline",
+      "mode": "pulse",
+      "schedules": 3061,
+      "outcomes": {
+        "ok": 3061
+      },
+      "complete": true
+    }
+  ],
+  "mutants": [
+    {
+      "program": "sensor",
+      "operator": "delete_reply",
+      "expected": "missing_reply",
+      "detected": true,
+      "outcomes": {
+        "missing_reply": 6
+      },
+      "schedules": 6,
+      "complete": true,
+      "elapsed_ms": 140.167,
+      "witness_choices": 5,
+      "replay_matches": true
+    },
+    {
+      "program": "sensor",
+      "operator": "reply_to_pulse",
+      "expected": "pulse_reply",
+      "detected": true,
+      "outcomes": {
+        "pulse_reply": 19
+      },
+      "schedules": 19,
+      "complete": true,
+      "elapsed_ms": 289.102,
+      "witness_choices": 5,
+      "replay_matches": true
+    },
+    {
+      "program": "sensor",
+      "operator": "reverse_direction",
+      "expected": "send_cycle",
+      "detected": true,
+      "outcomes": {
+        "send_cycle": 6
+      },
+      "schedules": 6,
+      "complete": true,
+      "elapsed_ms": 261.523,
+      "witness_choices": 5,
+      "replay_matches": true
+    },
+    {
+      "program": "alarm",
+      "operator": "delete_reply",
+      "expected": "missing_reply",
+      "detected": true,
+      "outcomes": {
+        "missing_reply": 6
+      },
+      "schedules": 6,
+      "complete": true,
+      "elapsed_ms": 256.004,
+      "witness_choices": 5,
+      "replay_matches": true
+    },
+    {
+      "program": "alarm",
+      "operator": "reply_to_pulse",
+      "expected": "pulse_reply",
+      "detected": true,
+      "outcomes": {
+        "pulse_reply": 19
+      },
+      "schedules": 19,
+      "complete": true,
+      "elapsed_ms": 300.664,
+      "witness_choices": 5,
+      "replay_matches": true
+    },
+    {
+      "program": "alarm",
+      "operator": "reverse_direction",
+      "expected": "send_cycle",
+      "detected": true,
+      "outcomes": {
+        "send_cycle": 6
+      },
+      "schedules": 6,
+      "complete": true,
+      "elapsed_ms": 257.553,
+      "witness_choices": 5,
+      "replay_matches": true
+    },
+    {
+      "program": "robot",
+      "operator": "delete_reply",
+      "expected": "missing_reply",
+      "detected": true,
+      "outcomes": {
+        "missing_reply": 6
+      },
+      "schedules": 6,
+      "complete": true,
+      "elapsed_ms": 259.15,
+      "witness_choices": 5,
+      "replay_matches": true
+    },
+    {
+      "program": "robot",
+      "operator": "reply_to_pulse",
+      "expected": "pulse_reply",
+      "detected": true,
+      "outcomes": {
+        "pulse_reply": 19
+      },
+      "schedules": 19,
+      "complete": true,
+      "elapsed_ms": 287.337,
+      "witness_choices": 5,
+      "replay_matches": true
+    },
+    {
+      "program": "robot",
+      "operator": "reverse_direction",
+      "expected": "send_cycle",
+      "detected": true,
+      "outcomes": {
+        "send_cycle": 6
+      },
+      "schedules": 6,
+      "complete": true,
+      "elapsed_ms": 251.608,
+      "witness_choices": 5,
+      "replay_matches": true
+    },
+    {
+      "program": "pipeline",
+      "operator": "delete_reply",
+      "expected": "missing_reply",
+      "detected": true,
+      "outcomes": {
+        "missing_reply": 441
+      },
+      "schedules": 441,
+      "complete": true,
+      "elapsed_ms": 1203.999,
+      "witness_choices": 11,
+      "replay_matches": true
+    },
+    {
+      "program": "pipeline",
+      "operator": "reply_to_pulse",
+      "expected": "pulse_reply",
+      "detected": true,
+      "outcomes": {
+        "pulse_reply": 2602
+      },
+      "schedules": 2602,
+      "complete": true,
+      "elapsed_ms": 5733.166,
+      "witness_choices": 6,
+      "replay_matches": true
+    },
+    {
+      "program": "pipeline",
+      "operator": "reverse_direction",
+      "expected": "send_cycle",
+      "detected": true,
+      "outcomes": {
+        "send_cycle": 441
+      },
+      "schedules": 441,
+      "complete": true,
+      "elapsed_ms": 1206.064,
+      "witness_choices": 11,
+      "replay_matches": true
+    }
+  ],
+  "official": null,
+  "mutation_programs": 4,
+  "mutation_operators": 3,
+  "mutant_count": 12,
+  "detected": 12,
+  "missed": 0
+}

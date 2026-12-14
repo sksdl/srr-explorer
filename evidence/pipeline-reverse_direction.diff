@@ -1,0 +1,10 @@
+--- pipeline.c
++++ pipeline-reverse_direction.c
+@@ -31,6 +31,7 @@
+     MsgSend(backend_coid, &request, sizeof request, processed,
+             sizeof processed);
+     if (request < 0) {
++            MsgSend(callback_coid, &request, sizeof request, NULL, 0);
+       MsgReply(rcvid, 7, "pipeline-error", 15); /* MUTATE_REPLY */
+     } else {
+       MsgReply(rcvid, 0, processed, sizeof processed);

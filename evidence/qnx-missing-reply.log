@@ -1,0 +1,3 @@
+     pid tid name                         thread name          STATE          Blocked                     
+  426002   1 ./sensor-delete_reply        1                    JOIN           3                           
+  426002   3 ./sensor-delete_reply        3                    REPLY          426002                      

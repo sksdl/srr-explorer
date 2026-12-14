@@ -1,0 +1,9 @@
+make: Entering directory '/work/srr-explorer/qnx'
+rm -rf ../build/qnx
+mkdir -p ../build/qnx
+qcc -Vgcc_ntox86_64 -I../include -std=c11 -Wall -Wextra -Werror ../examples/sensor.c native.c -o ../build/qnx/sensor
+qcc -Vgcc_ntox86_64 -I../include -std=c11 -Wall -Wextra -Werror ../examples/pipeline.c native.c -o ../build/qnx/pipeline
+qcc -Vgcc_ntox86_64 -I../include -std=c11 -Wall -Wextra -Werror ../tests/scenarios.c native.c -o ../build/qnx/scenarios
+qcc -Vgcc_ntox86_64 -I../include -std=c11 -Wall -Wextra -Werror ../examples/generated/sensor-delete_reply.c native.c -o ../build/qnx/sensor-delete_reply
+qcc -Vgcc_ntox86_64 -I../include -std=c11 -Wall -Wextra -Werror ../examples/generated/pipeline-delete_reply.c native.c -o ../build/qnx/pipeline-delete_reply
+make: Leaving directory '/work/srr-explorer/qnx'

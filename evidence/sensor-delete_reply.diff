@@ -1,0 +1,11 @@
+--- sensor.c
++++ sensor-delete_reply.c
+@@ -14,7 +14,7 @@
+     int request = 0;
+     memcpy(&request, &msg, sizeof request);
+     if (request < 0) {
+-      MsgReply(rcvid, 7, "sensor-error", 13); /* MUTATE_REPLY */
++            SRR_RETURN(); /* mechanically deleted reply */
+     } else {
+       MsgReply(rcvid, 0, "sensor-ok", 10);
+     }

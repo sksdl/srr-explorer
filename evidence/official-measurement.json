@@ -1,0 +1,28 @@
+{
+  "excerpts": [
+    {
+      "example": "client",
+      "original_lines": 28,
+      "adapted_lines": 37,
+      "added_lines": 12,
+      "removed_lines": 3,
+      "changed_or_added_lines": 12,
+      "sha256_original": "9f5ee616c172f1eef666e9a37a7bd2204c4572a600ff2853c7f105542f0e5a40"
+    },
+    {
+      "example": "server",
+      "original_lines": 27,
+      "adapted_lines": 32,
+      "added_lines": 10,
+      "removed_lines": 5,
+      "changed_or_added_lines": 11,
+      "sha256_original": "b92a96b268d8e05184bb8ba8858e70d2daeb4e72afff766c7573cce74caec54f"
+    }
+  ],
+  "outcomes": {
+    "ok": 30
+  },
+  "schedules": 30,
+  "complete": true,
+  "stdout": "Got a message, rcvid is 1\nMessage was \"This is the outgoing buffer\".\nHost example server returns \"This is the reply\"\n"
+}
